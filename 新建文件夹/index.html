@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐播放器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell" id="appShell">
+    <div class="player-column">
+      <section class="hero-card">
+        <div class="hero-topbar">
+          <div>
+            <p class="eyebrow">Local Music Deck</p>
+            <h1 class="app-title">实验音乐播放器</h1>
+          </div>
+          <div class="status-badge">
+            <span id="playStateLabel">等待播放</span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <div class="cover-stage" id="coverStage">
+            <div class="record-disc" aria-hidden="true"></div>
+            <div class="record-hole" aria-hidden="true"></div>
+            <img
+              id="coverImage"
+              class="cover-image"
+              src="./assets/实验2-音乐播放网站所用素材/img/record0.jpg"
+              alt="当前专辑封面"
+            >
+            <div class="sound-wave" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="track-panel">
+            <p class="track-number" id="trackNumber">01</p>
+            <h2 class="track-title" id="trackTitle">曲目 01</h2>
+            <p class="track-meta" id="trackMeta">本地实验素材 · music0.mp3</p>
+            <p class="track-description" id="trackDescription">
+              使用提供的图片、音频和视频素材制作的单页音乐播放器。
+            </p>
+
+            <div class="quick-actions">
+              <button class="action-button" id="openMvButton" type="button">
+                <img src="./assets/实验2-音乐播放网站所用素材/img/MV.png" alt="" aria-hidden="true">
+                <span>打开 MV</span>
+              </button>
+              <button class="action-button secondary" id="toggleListButton" type="button">
+                <img src="./assets/实验2-音乐播放网站所用素材/img/列表.png" alt="" aria-hidden="true">
+                <span>切换歌单</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-card">
+        <div class="progress-row">
+          <span class="time-label" id="currentTime">00:00</span>
+          <input
+            id="progressBar"
+            class="range-input"
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value="0"
+            aria-label="播放进度"
+          >
+          <span class="time-label" id="duration">00:00</span>
+        </div>
+
+        <div class="control-row">
+          <div class="transport-group">
+            <button class="icon-button" id="modeButton" type="button" aria-label="切换播放模式">
+              <img
+                id="modeIcon"
+                src="./assets/实验2-音乐播放网站所用素材/img/mode1.png"
+                alt=""
+                aria-hidden="true"
+              >
+            </button>
+            <button class="icon-button" id="prevButton" type="button" aria-label="上一首">
+              <img src="./assets/实验2-音乐播放网站所用素材/img/上一首.png" alt="" aria-hidden="true">
+            </button>
+            <button class="icon-button primary" id="playButton" type="button" aria-label="播放或暂停">
+              <img
+                id="playIcon"
+                src="./assets/实验2-音乐播放网站所用素材/img/继续播放.png"
+                alt=""
+                aria-hidden="true"
+              >
+            </button>
+            <button class="icon-button" id="nextButton" type="button" aria-label="下一首">
+              <img src="./assets/实验2-音乐播放网站所用素材/img/下一首.png" alt="" aria-hidden="true">
+            </button>
+          </div>
+
+          <div class="mode-pill">
+            <span class="mode-pill-label">播放模式</span>
+            <strong id="modeLabel">顺序循环</strong>
+          </div>
+
+          <div class="volume-group">
+            <button class="icon-button volume-button" id="muteButton" type="button" aria-label="静音">
+              <img
+                id="volumeIcon"
+                src="./assets/实验2-音乐播放网站所用素材/img/音量.png"
+                alt=""
+                aria-hidden="true"
+              >
+            </button>
+            <input
+              id="volumeBar"
+              class="range-input"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="75"
+              aria-label="音量"
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="playlist-panel" id="playlistPanel">
+      <div class="playlist-header">
+        <div>
+          <p class="eyebrow">Playlist</p>
+          <h2>本地歌单</h2>
+        </div>
+        <span class="playlist-count" id="playlistCount">4 首</span>
+      </div>
+      <div class="playlist-list" id="playlist"></div>
+    </aside>
+  </main>
+
+  <div class="video-modal" id="videoModal" hidden>
+    <div class="video-backdrop" data-close-video></div>
+    <div class="video-card" role="dialog" aria-modal="true" aria-labelledby="videoDialogTitle">
+      <div class="video-card-header">
+        <div>
+          <p class="eyebrow">MV Preview</p>
+          <h2 id="videoDialogTitle">当前曲目视频</h2>
+        </div>
+        <button class="close-button" id="closeVideoButton" type="button" aria-label="关闭视频">×</button>
+      </div>
+      <video id="mvPlayer" class="video-player" controls preload="metadata" playsinline></video>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="./script.js" defer></script>
+</body>
+</html>
