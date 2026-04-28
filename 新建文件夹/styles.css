@@ -522,6 +522,22 @@ body::after {
   background: #000;
 }
 
+.signature-badge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 12;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(6, 12, 18, 0.72);
+  color: rgba(247, 244, 238, 0.92);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
 button:focus-visible,
 input:focus-visible {
   outline: 2px solid rgba(255, 184, 77, 0.9);
@@ -677,5 +693,12 @@ input:focus-visible {
 
   .video-modal {
     padding: 14px;
+  }
+
+  .signature-badge {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
   }
 }
